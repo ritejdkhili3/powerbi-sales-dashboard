@@ -1,0 +1,117 @@
+// =====================================================================
+//  Mesures DAX — tableau de bord MaisonPlus
+//  À créer dans une table vide nommée « _Mesures » (Accueil > Entrer des données > OK)
+//  Format conseillé entre crochets.
+// =====================================================================
+
+// ---------- Indicateurs de base -------------------------------------
+CA HT =
+    SUM ( fait_ventes[montant_ht] )                                    // [Devise €, 0 décimale]
+
+Coût =
+    SUM ( fait_ventes[cout_total] )
+
+Marge =
+    [CA HT] - [Coût]                                                    // [Devise €]
+
+Marge % =
+    DIVIDE ( [Marge], [CA HT] )                                         // [Pourcentage, 1 décimale]
+
+Quantité vendue =
+    SUM ( fait_ventes[quantite] )
+
+Nb commandes =
+    DISTINCTCOUNT ( fait_ventes[id_commande] )
+
+Panier moyen =
+    DIVIDE ( [CA HT], [Nb commandes] )                                  // [Devise €]
+
+Nb clients =
+    DISTINCTCOUNT ( fait_ventes[id_client] )
+
+Remise moyenne % =
+    AVERAGE ( fait_ventes[taux_remise] )                                // [Pourcentage]
+
+// ---------- Retours -------------------------------------------------
+Taux de retour % =
+    DIVIDE (
+        CALCULATE ( COUNTROWS ( fait_ventes ), fait_ventes[est_retourne] = 1 ),
+        COUNTROWS ( fait_ventes )
+    )
+
+// ---------- Intelligence temporelle (nécessite dim_date marquée comme table de dates) --
+CA N-1 =
+    CALCULATE ( [CA HT], SAMEPERIODLASTYEAR ( dim_date[date] ) )
+
+Évolution CA % =
+    DIVIDE ( [CA HT] - [CA N-1], [CA N-1] )
+
+Marge % N-1 =
+    CALCULATE ( [Marge %], SAMEPERIODLASTYEAR ( dim_date[date] ) )
+
+Écart marge (pts) =
+    ( [Marge %] - [Marge % N-1] ) * 100                                 // [Décimal, 1 décimale]
+
+CA cumul annuel =
+    TOTALYTD ( [CA HT], dim_date[date] )
+
+CA cumul annuel N-1 =
+    CALCULATE ( [CA cumul annuel], SAMEPERIODLASTYEAR ( dim_date[date] ) )
+
+CA 3 mois glissants =
+    CALCULATE (
+        [CA HT],
+        DATESINPERIOD ( dim_date[date], MAX ( dim_date[date] ), -3, MONTH )
+    )
+
+// ---------- Objectifs -----------------------------------------------
+Objectif CA =
+    SUM ( objectifs[objectif_ca] )
+
+Atteinte objectif % =
+    DIVIDE ( [CA HT], [Objectif CA] )
+
+Écart vs objectif =
+    [CA HT] - [Objectif CA]
+
+// Couleur conditionnelle (Mise en forme conditionnelle > Couleur de police > Valeur du champ)
+Couleur atteinte =
+    SWITCH (
+        TRUE (),
+        [Atteinte objectif %] >= 1, "#16A34A",
+        [Atteinte objectif %] >= 0.95, "#F59E0B",
+        "#DC2626"
+    )
+
+// ---------- Canal Web -----------------------------------------------
+CA Web =
+    CALCULATE ( [CA HT], fait_ventes[canal] = "Web" )
+
+Part Web % =
+    DIVIDE ( [CA Web], [CA HT] )
+
+// ---------- Classements et contributions ----------------------------
+Rang produit (CA) =
+    RANKX ( ALLSELECTED ( dim_produit[produit] ), [CA HT], , DESC, DENSE )
+
+Part du CA % =
+    DIVIDE ( [CA HT], CALCULATE ( [CA HT], ALLSELECTED () ) )
+
+CA Top 5 produits =
+    CALCULATE (
+        [CA HT],
+        TOPN ( 5, ALLSELECTED ( dim_produit[produit] ), [CA HT], DESC )
+    )
+
+// ---------- Titres dynamiques (carte ou titre de visuel > fx) -------
+Titre période =
+    "Période : " & FORMAT ( MIN ( dim_date[date] ), "MMM yyyy" ) & " – " & FORMAT ( MAX ( dim_date[date] ), "MMM yyyy" )
+
+Commentaire marge =
+    VAR ecart = [Écart marge (pts)]
+    RETURN
+        IF (
+            ISBLANK ( [Marge % N-1] ),
+            "Pas de comparaison N-1",
+            "Marge " & FORMAT ( [Marge %], "0.0%" ) & " (" & IF ( ecart >= 0, "+", "" ) & FORMAT ( ecart, "0.0" ) & " pts vs N-1)"
+        )
