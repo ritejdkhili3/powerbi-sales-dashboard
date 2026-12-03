@@ -1,0 +1,26 @@
+id_produit,produit,categorie,prix_catalogue,cout_unitaire
+P001,Lave-linge,Électroménager,449,341.24
+P002,Réfrigérateur,Électroménager,699,531.24
+P003,Four micro-ondes,Électroménager,119,90.44
+P004,Aspirateur robot,Électroménager,299,227.24
+P005,Cafetière expresso,Électroménager,249,189.24
+P006,"Téléviseur 55""",High-Tech,599,491.18
+P007,Barre de son,High-Tech,199,163.18
+P008,Casque sans fil,High-Tech,129,105.78
+P009,Enceinte connectée,High-Tech,89,72.98
+P010,Tablette,High-Tech,329,269.78
+P011,Canapé 3 places,Mobilier,799,463.42
+P012,Table à manger,Mobilier,399,231.42
+P013,Chaise,Mobilier,69,40.02
+P014,Bibliothèque,Mobilier,149,86.42
+P015,Lit 160x200,Mobilier,459,266.22
+P016,Lampe,Décoration,49,22.05
+P017,Miroir,Décoration,79,35.55
+P018,Tapis,Décoration,129,58.05
+P019,Coussin,Décoration,19,8.55
+P020,Cadre photo,Décoration,15,6.75
+P021,Batterie de casseroles,Cuisine,129,79.98
+P022,Robot pâtissier,Cuisine,349,216.38
+P023,Couteaux (set),Cuisine,89,55.18
+P024,Vaisselle 18 pièces,Cuisine,59,36.58
+P025,Blender,Cuisine,79,48.98

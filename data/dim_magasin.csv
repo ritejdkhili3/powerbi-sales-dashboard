@@ -1,0 +1,13 @@
+id_magasin,magasin,region,format,annee_ouverture
+MAG01,Paris La Défense,Île-de-France,Hypermarché,2015
+MAG02,Paris Bercy,Île-de-France,Centre-ville,2018
+MAG03,Versailles,Île-de-France,Périphérie,2012
+MAG04,Lyon Part-Dieu,Auvergne-Rhône-Alpes,Centre-ville,2014
+MAG05,Grenoble,Auvergne-Rhône-Alpes,Périphérie,2019
+MAG06,Marseille,Provence-Alpes-Côte d'Azur,Hypermarché,2011
+MAG07,Nice,Provence-Alpes-Côte d'Azur,Centre-ville,2020
+MAG08,Bordeaux,Nouvelle-Aquitaine,Périphérie,2016
+MAG09,Toulouse,Occitanie,Hypermarché,2013
+MAG10,Montpellier,Occitanie,Centre-ville,2021
+MAG11,Lille,Hauts-de-France,Hypermarché,2010
+MAG12,Nantes,Pays de la Loire,Périphérie,2017
